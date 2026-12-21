@@ -19,6 +19,8 @@ import render_s4_v6 as V  # noqa: E402
 PS = V.PS
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import ListedColormap, BoundaryNorm  # noqa: E402
+from matplotlib.collections import PatchCollection  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
 
 V_1MS = 0.525          # computed from the flight time of the JART port model, 0.1 -> 0.2, t_f = 1 ms
 H = 1e-3
@@ -51,8 +53,9 @@ for i, q in enumerate(vqs):
 ep = np.r_[vps - 0.025, vps[-1] + 0.025]; eq = np.r_[vqs - 0.025, vqs[-1] + 0.025]
 fig, axs = plt.subplots(1, 2, figsize=(PS.W2_IN, 3.0), sharey=True, layout="constrained")
 for ax in axs:
-    bg = np.where(CAT == 2, 1.0, np.nan)
-    ax.pcolormesh(ep, eq, bg, cmap=ListedColormap([PS.LIGHT]), shading="flat", rasterized=True, zorder=0)
+    iy2, ix2 = np.nonzero(CAT == 2)
+    ax.add_collection(PatchCollection([Rectangle((ep[j], eq[i]), 0.05, 0.05) for i, j in zip(iy2, ix2)],
+                                      facecolor=PS.LIGHT, edgecolor=PS.GHOST, hatch="///", lw=0, zorder=2.5))
     iy, ix = np.nonzero(CAT == 3)
     ax.plot(vps[ix], vqs[iy], "o", ms=1.6, color=PS.MUTE, zorder=1, lw=0)
     x = np.array([1.0, 2.35])
@@ -81,9 +84,11 @@ a = axs[0]
 fs = PS.FS["small"]
 for ax in axs:
     ax.text(1.0, 2.43, "no window", color=PS.GRAY, fontsize=fs, ha="left", va="bottom")
-    ax.text(1.62, 2.36, "SET of Q\ntoo fast", color=PS.GRAY, fontsize=fs, ha="center", va="top")
+    ax.text(1.62, 2.36, "SET of Q\ntoo fast", color=PS.GRAY, fontsize=fs, ha="center", va="top", zorder=7,
+                bbox=dict(boxstyle="square,pad=0.1", fc=PS.WHITE, ec="none"))
 a.text(1.06, 1.06 + V_1MS + 0.02, r"$V_Q-V_P=0.53\,$V", color=PS.GRAY, fontsize=fs, rotation=45,
-       rotation_mode="anchor", ha="left", va="bottom")
+       rotation_mode="anchor", ha="left", va="bottom", zorder=7,
+       bbox=dict(boxstyle="square,pad=0.05", fc=PS.WHITE, ec="none"))
 for ax in axs:
     ax.annotate("selected design", xy=(1.2, 1.6), xytext=(1.55, 1.42), color=PS.INK, fontsize=fs, ha="left",
                 va="center", bbox=dict(boxstyle="square,pad=0.1", fc=PS.WHITE, ec="none"),
