@@ -1,0 +1,176 @@
+{
+ "form": "A",
+ "cell": "V2",
+ "PS": "PS-L-V2",
+ "equilibria": [
+  {
+   "T_K": 849.297717147592,
+   "V_V": 0.9114937730297894,
+   "metallic": false,
+   "type": "stable",
+   "residual_W": -5.421010862427522e-20,
+   "trace_per_s": -1566728497.9533963,
+   "det_per_s2": 1.329894095933058e+17,
+   "eigenvalues_per_s": [
+    [
+     -90060464.92419481,
+     0.0
+    ],
+    [
+     -1476668033.0292015,
+     0.0
+    ]
+   ],
+   "J_SI": [
+    [
+     -16456502.98864935,
+     -11324.958068318756
+    ],
+    [
+     9490309211441.062,
+     -1550271994.964747
+    ]
+   ]
+  },
+  {
+   "T_K": 1081.4678085483242,
+   "V_V": 0.7884924966417004,
+   "metallic": true,
+   "type": "stable",
+   "residual_W": 5.421010862427522e-20,
+   "trace_per_s": -2492947236.831847,
+   "det_per_s2": 1.2632581489590974e+17,
+   "eigenvalues_per_s": [
+    [
+     -51747429.48769188,
+     0.0
+    ],
+    [
+     -2441199807.3441553,
+     0.0
+    ]
+   ],
+   "J_SI": [
+    [
+     -19023643.29893702,
+     -7637.638809216833
+    ],
+    [
+     10377916118272.479,
+     -2473923593.5329103
+    ]
+   ]
+  }
+ ],
+ "box": [
+  0.0,
+  1.6,
+  300.0,
+  2000.0
+ ],
+ "offset_scaled": 1e-06,
+ "reverse_time_cap_s": 2e-05,
+ "tolerances": {
+  "rtol": 1e-09,
+  "atol_V": 1e-10,
+  "atol_T_K": 1e-06,
+  "atol_theta_scaled": 9.999999999999999e-10,
+  "max_step_s": 2e-09
+ },
+ "dense_dt_s": 5e-11,
+ "landmarks": {
+  "G_TC_S": 0.0012163876606064556,
+  "N_T_TCminus_V": 0.9636371151110975,
+  "N_T_TCplus_V": 0.785775883551521,
+  "V_ps_V": 0.7931551184827911,
+  "pseudo_saddle_on_escaping_segment": true
+ },
+ "orbit_ins_from_NT_TCminus": {
+  "x0": [
+   0.9636371151110975,
+   1070.0
+  ],
+  "branch0_metallic": false,
+  "stop": {
+   "reason": "reverse_time_sliding_on_TC",
+   "x": [
+    0.892709429276717,
+    1069.9999999999995
+   ],
+   "t_rev_s": 2.639819961559781e-08
+  },
+  "switches": [
+   {
+    "t_rev_s": 2.639819961559781e-08,
+    "from_metallic": false,
+    "V_V": 0.892709429276717,
+    "T_K": 1069.9999999999995,
+    "f_minus_rev_K_per_s": 859676016595.6727,
+    "f_plus_rev_K_per_s": -1171902496823.1328,
+    "transversal": false
+   }
+  ],
+  "stats": {
+   "nfev": 3188,
+   "njev": 48,
+   "nlu": 168,
+   "n_steps": 429,
+   "n_segments": 1
+  },
+  "wall_s": 0.3122223000973463,
+  "n_points": 957
+ },
+ "orbit_met_from_NT_TCplus": {
+  "x0": [
+   0.785775883551521,
+   1070.0
+  ],
+  "branch0_metallic": true,
+  "stop": {
+   "reason": "left_box",
+   "side": [
+    "T>2000"
+   ],
+   "t_rev_s": 3.144224771306462e-09,
+   "x_exit": [
+    0.7870218385961291,
+    1999.9999999999768
+   ]
+  },
+  "switches": [],
+  "stats": {
+   "nfev": 1177,
+   "njev": 4,
+   "nlu": 28,
+   "n_steps": 158,
+   "n_segments": 1
+  },
+  "wall_s": 0.11199820041656494,
+  "n_points": 221
+ },
+ "escaping_segment": {
+  "T_K": 1070.0,
+  "V_from_V": 0.785775883551521,
+  "V_to_V": 0.9636371151110975
+ },
+ "code_sha256_combined": "48b75221f9c81a946e7d5c34f9f34723730e6d8d38337f17e86dcd84d311c564",
+ "status": "ok",
+ "task_wall_s": 0.4409443009644747,
+ "platform": {
+  "python": "3.13.12",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Windows-11-10.0.22621-SP0",
+  "machine": "AMD64",
+  "threads_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "host": "HomePower",
+ "homepower_job": "20261128-1622-partii-prim-r07b",
+ "npz": "sep/sep_A.npz"
+}

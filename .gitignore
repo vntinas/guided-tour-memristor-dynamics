@@ -2,3 +2,5 @@
 .DS_Store
 *.svg
 panels/
+__pycache__/
+*.pyc

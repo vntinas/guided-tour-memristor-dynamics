@@ -1,4 +1,17 @@
-# A Guided Tour into the Dynamical Analysis of Resistive Switching Systems: Memristor Models
+# A Guided Tour into the Dynamical Analysis of Resistive Switching Systems
+
+Code and data for the two-part tutorial. Part II is under submission.
+
+| Part | Article | Folder | Tag |
+|---|---|---|---|
+| I | *Memristor Models* | `matlab/` | `v1.0-part1` |
+| II | *Composite Memristive Circuits* | `python/` | `v2.0-part2` |
+
+Each tag is the exact revision used to produce the figures of the
+corresponding article. Part II is described in
+[`python/README.md`](python/README.md), Part I below.
+
+## Part I: Memristor Models (`matlab/`)
 
 Model files, figure scripts and parameter sets for
 
@@ -8,14 +21,14 @@ Model files, figure scripts and parameter sets for
 Tag **`v1.0-part1`** is the exact revision used to produce the figures of the
 article. A snapshot of this tag accompanies the article as supplementary material.
 
-## Requirements
+### Requirements
 
 - MATLAB, tested with R2025b. R2023b or later is needed for the `ode` object
   used in `sim_hp.m`.
 - Optimization Toolbox, for `fsolve`, which inverts the conduction law under
   current excitation.
 
-## Layout
+### Layout
 
 ```
 matlab/
@@ -33,7 +46,7 @@ Each model package holds `@const/const.m` (the parameter set used in the
 article, listed in Appendix C), `Imem.m` (conduction law) and the state
 equation (`dwdt.m`, `dMdt.m`, `dxdt.m` or `dXdt.m`).
 
-## Reproducing the figures
+### Reproducing the figures
 
 From `matlab/`:
 
@@ -57,7 +70,7 @@ assembled into the published multi-panel figures in draw.io.
 For Fig. 9 the `saveas` calls for the phase-plane panels are commented out in
 `Dynamem2D_WOx_Du2015.m`. Uncomment them to write each panel to file.
 
-## Numerical method in brief
+### Numerical method in brief
 
 The DRMs, dynamics maps, phase-plane portraits and memristance maps evaluate
 the analytic state equations on a grid. No trajectory is integrated for these
