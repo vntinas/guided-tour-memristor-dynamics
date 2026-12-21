@@ -146,14 +146,13 @@ def imply(plt):
         m = we["margin_uA"][sel]; nom = np.asarray(we["nominal"])[sel]; xx = np.full(len(sel), k) + np.linspace(-0.3, 0.3, len(sel))
         am.plot(xx[~nom], m[~nom], MK[inp], ms=3.5, mfc=PS.WHITE, mec=cols[inp], mew=0.8, ls="none")
         am.plot(xx[nom], m[nom], MK[inp], ms=4.5, color=cols[inp], mec=PS.INK, mew=0.5, ls="none", zorder=5)
-    am.axhline(0, color=PS.INK, lw=PS.LW["thin"]); am.axhspan(-50, 0, facecolor=PS.LIGHT, hatch="..", edgecolor=PS.MUTE, lw=0, zorder=0)
-    am.set_yscale("symlog", linthresh=1.0); am.set_yticks([-30, -3, 0, 3, 30]); am.set_yticklabels(["−30", "−3", "0", "3", "30"])
-    am.minorticks_off(); am.set(ylim=(-60, 60), xticks=range(4), xlabel="input (P, Q)",
-                                                   ylabel=r"read margin ($\mu$A)")
+    am.axhline(0, color=PS.INK, lw=PS.LW["thin"])
+    am.set(ylim=(0, 40), yticks=[0, 10, 20, 30, 40], xlim=(-0.6, 3.6), xticks=range(4), xlabel="input (P, Q)",
+           ylabel=r"read margin ($\mu$A)")
     am.set_xticklabels(INPUTS)
     am.legend(handles=[Line2D([], [], ls="none", marker="o", color=PS.GRAY, mec=PS.INK, label="prepared"),
                        Line2D([], [], ls="none", marker="o", mfc=PS.WHITE, mec=PS.GRAY, label="shifted")],
-              loc="lower center", bbox_to_anchor=(0.5, 0.51), ncol=2)
+              loc="center", bbox_to_anchor=(0.5, 0.5), ncol=2)
     for a_, l in zip((axs[0, 0], axs[0, 1], axs[0, 2], av, am), "abcde"):
         PS.panel_tag(a_, l)
     save(fig, "imply_app_v3.pdf", [IM / f"panel_{x}.npz" for x in "deg"] + [WI / f"panel_{x}.npz" for x in "de"])
