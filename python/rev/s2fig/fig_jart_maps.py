@@ -38,9 +38,12 @@ def main():
     b = fig.add_subplot(gs[0, 1]); L = 1e10
     pm = b.pcolormesh(v, x, F, cmap=PS.CMAP_SIGNED.reversed(), norm=SymLogNorm(linthresh=1e-9, linscale=0.5, vmin=-L, vmax=L, base=10), shading="nearest", rasterized=True)
     lev = [1e-6, 1e0, 1e6]
-    for side, col in ((VV > 0.02, PS.INK), (VV < -0.02, PS.INK)):
+    # The RESET side (v_m < 0) has a negative state velocity, so its contours carry a minus sign.
+    # The labels are placed inside the axes, so that the 10^-6 labels are not cut at the frame.
+    spots = {"": [(0.17, 0.70), (0.37, 0.83), (0.55, 0.70)], "-": [(-0.35, 0.70), (-0.74, 0.83), (-1.03, 0.30)]}
+    for side, col, sgn in ((VV > 0.02, PS.INK, ""), (VV < -0.02, PS.INK, "-")):
         cs = b.contour(v, x, np.where(side, np.abs(F), np.nan), levels=lev, colors=[col], linewidths=0.6)
-        b.clabel(cs, fmt=lambda q: r"$10^{%d}$" % round(np.log10(q)), fontsize=6.5, inline_spacing=2)
+        b.clabel(cs, fmt=lambda q, sgn=sgn: r"$%s10^{%d}$" % (sgn, round(np.log10(q))), fontsize=6.5, inline_spacing=2, manual=spots[sgn])
     b.axvline(0, color=PS.INK, lw=PS.LW["zero"])
     b.set(xlabel=r"Device voltage $v_m$ (V)", ylabel=r"State $x$", xlim=(-1.2, 0.7), ylim=(0, 1))
     cb = fig.colorbar(pm, ax=b, pad=0.02, ticks=[-1e9, -1e3, -1e-3, 0, 1e-3, 1e3, 1e9]); cb.set_label(r"State velocity $\dot{x}$ (s$^{-1}$)"); cb.outline.set_visible(False)
@@ -57,7 +60,7 @@ def main():
     d.set(xlabel=r"Device voltage $v_m$ (V)", ylabel=r"State $x$", xlim=(-1.2, 0.7), ylim=(0, 1))
     cb2 = fig.colorbar(pm2, ax=d, pad=0.02, ticks=[2, 5, 10, 20, 50, 100]); cb2.ax.set_yticklabels(["2", "5", "10", "20", "50", "100"]); cb2.set_label(r"Memristance (k$\Omega$)"); cb2.outline.set_visible(False)
     PS.panel_tag(d, "d")
-    print("LINT:", PS.lint_figure(fig)); fig.savefig(HERE / "fig_s2_jart_maps_v1.pdf"); fig.savefig(HERE / "fig_s2_jart_maps_v1.png", dpi=140)
+    print("LINT:", PS.lint_figure(fig)); fig.savefig(HERE / "fig_s2_jart_maps_v2.pdf"); fig.savefig(HERE / "fig_s2_jart_maps_v2.png", dpi=140)
     print("M range kOhm", np.nanmin(M) / 1e3, np.nanmax(M) / 1e3, "F range", np.nanmin(F), np.nanmax(F))
 
 if __name__ == "__main__":

@@ -76,7 +76,7 @@ repository.
 |---|---|---|---|
 | Fig. 1 | `overview_scene.png` | none | schematic illustration, not part of this repository |
 | Fig. 2 | `devart_jart_cell_test.pdf` | none | schematic illustration, not part of this repository |
-| Fig. 3 | `fig_s2_jart_maps_v1.pdf` | `rev/s2fig/fig_jart_maps.py` | redrawn from the stored data, identical |
+| Fig. 3 | `fig_s2_jart_maps_v2.pdf` | `rev/s2fig/fig_jart_maps.py` | redrawn from the stored data, identical |
 | Fig. 4 | `s2_switching_v6.pdf` | `rev/revtext/rev/render_s2_switching.py` | redrawn from the stored data, identical |
 | Fig. 5 | `loaded_routes_v5.pdf` | `work/figs/render_s2_circuits_restyle.py`; the stored array of the isolated device that it reads was not kept | not redrawn here |
 | Fig. 6 | `operational_settling_v6.pdf` | `rev/revtext/rev/guide_settling.py` | redrawn from the stored data, identical |
